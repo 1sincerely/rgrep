@@ -1,4 +1,4 @@
-use std::{env, process::ExitCode};
+use std::{env, process::ExitCode, fs::read_to_string};
 
 fn main() -> ExitCode{
     let mut args = env::args();
@@ -9,7 +9,16 @@ fn main() -> ExitCode{
         return ExitCode::FAILURE
     };
 
-    println!("{query} {filename}");
+    //println!("{query} {filename}");
 
+    let content = match read_to_string(&filename) {
+        Ok(text) => text,
+        Err(err) => {
+            eprintln!("Failed to read a file '{}': {}", filename, err);
+            return ExitCode::FAILURE
+        }
+    };
+
+    //println!("{content}");
     ExitCode::SUCCESS
 }
